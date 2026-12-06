@@ -2,10 +2,6 @@
 
 import Image from "next/image";
 import styles from "./TourDetailsPage.module.css";
-import {
-  toPersianNumbers,
-  toPersianNumbersWithComma,
-} from "@/utils/toPersionNumber";
 import { getDuration } from "@/utils/getDuration";
 import UserTicket from "@/public/icons/UserTicket";
 import Map from "@/public/icons/Map";
@@ -21,8 +17,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import LoginModal from "@/modules/LoginModal";
 
-
-
 function TourDetailsPage({ data }) {
   const [openLogin, setOpenLogin] = useState(false);
   const duration = getDuration(data?.startDate, data?.endDate);
@@ -31,120 +25,90 @@ function TourDetailsPage({ data }) {
   const handleBookingTour = async () => {
     try {
       const res = await app.put("/api/tour/booking", data.id);
-      
       if (res.status === 200) {
         toast.success(res.data.data.message, { style: { fontSize: "14px" } });
         router.push("/registration");
       }
     } catch (error) {
-     console.log(error);
-    //  toast.error(error.message, { style: { fontSize: "14px" } });
-     if(error.status===401) setOpenLogin(true)
+      console.log(error);
+      if (error.status === 400 || error.status === 401 ) setOpenLogin(true);
     }
   };
 
+  const tourFacts = [
+    { label: "Origin", value: data.origin.value, Icon: Routing },
+    {
+      label: "Tour start date",
+      value: new Date(data.startDate).toLocaleDateString("en-US", {
+        year: "numeric", month: "2-digit", day: "2-digit",
+      }),
+      Icon: Calender,
+    },
+    {
+      label: "Return date",
+      value: new Date(data.endDate).toLocaleDateString("en-US", {
+        year: "numeric", month: "2-digit", day: "2-digit",
+      }),
+      Icon: Calender,
+    },
+    { label: "Transportation", value: data.fleetVehicle, Icon: Bus },
+    { label: "Capacity", value: `${data.availableSeats} People`, Icon: ProfileUser },
+    {
+      label: "Insurance",
+      value: data.insurance ? "Included · 50,000 Dinars" : "Not included",
+      Icon: Secure,
+    },
+  ];
+
   return (
-    <div className={styles.tourContainer}>
-      <div className={styles.innerContainer}>
+    <main className={styles.page}>
+      <section className={styles.hero} aria-labelledby="tour-title">
         <Image
-          className={styles.tourImg}
+          className={styles.heroImage}
           src={data.image}
-          width={500}
-          height={400}
+          fill
+          sizes="100vw"
           alt={data.title}
           unoptimized
+          priority
         />
-        <div className={styles.tourTitle}>
-          <h2> {data.title} </h2>
-          <p>
-            {duration}days and {duration - 1}
-            night
-          </p>
+        <div className={styles.heroContent}>
+          <p className={styles.eyebrow}>Explore · Discover · Experience</p>
+          <h1 id="tour-title">{data.title}</h1>
+          <p className={styles.duration}>{duration} days · {duration - 1} nights</p>
         </div>
-        <div className={styles.mainOptions}>
-          <p>
-            <UserTicket />
-            Departure Tour Guide
-          </p>
-          <p>
-            <Map />
-            Travel Itinerary
-          </p>
-          <p>
-            <MedalStar />
-            Quality Assurance
-          </p>
-        </div>
+      </section>
 
-        <div className={styles.options}>
-          <div>
-            <p>
-              <Routing />
-              Origin
-            </p>
-            <span>{data.origin.value}</span>
+      <section className={styles.content} aria-label="Tour details and booking">
+        <div className={styles.overview}>
+          <div className={styles.details}>
+            <p className={styles.sectionLabel}>Your journey</p>
+            <h2>Everything you need for the trip</h2>
+            <div className={styles.mainOptions}>
+              <p><UserTicket /> Departure tour guide</p>
+              <p><Map /> Travel itinerary</p>
+              <p><MedalStar /> Quality assurance</p>
+            </div>
+            <div className={styles.options}>
+              {tourFacts.map(({ label, value, Icon }) => (
+                <div className={styles.option} key={label}>
+                  <p><Icon />{label}</p>
+                  <span>{value}</span>
+                </div>
+              ))}
+            </div>
           </div>
-          <div>
-            <p>
-              <Calender />
-              Tour Start Date
-            </p>
-            <span>
-              {new Date(data.startDate).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "2-digit",
-                day: "2-digit",
-              })}
-            </span>
-          </div>
-          <div>
-            <p>
-              <Calender />
-              Return Date
-            </p>
-            <span>
-              {new Date(data.endDate).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "2-digit",
-                day: "2-digit",
-              })}
-            </span>
-          </div>
-          <div>
-            <p>
-              <Bus />
-              Transportation
-            </p>
-            <span>{data.fleetVehicle}</span>
-          </div>
-          <div>
-            <p>
-              <ProfileUser />
-              Capacity
-            </p>
-            <span>{data.availableSeats} People </span>
-          </div>
-          <div>
-            <p>
-              <Secure /> Insurance
-            </p>
-            <span>
-              {data.insurance
-                ? `Insurance: 50,000 Dinars`
-: "Not Included"}
-            </span>
-          </div>
-        </div>
 
-        <div className={styles.price}>
-          <p>
-            <span>{(data.price)}</span>$
-          </p>
-          <button onClick={handleBookingTour}>Book Now</button>
-      <LoginModal openLogin={openLogin} setOpenLogin={setOpenLogin}/>
+          <aside className={styles.booking} aria-label="Book this tour">
+            <p className={styles.bookingLabel}>Price per traveler</p>
+            <p className={styles.price}><strong>{data.price}</strong><span>$</span></p>
+            <button onClick={handleBookingTour}>Book this tour</button>
+            <p className={styles.bookingNote}>Secure your place and get ready for your next adventure.</p>
+          </aside>
         </div>
-      </div>
-    </div>
+      <LoginModal openLogin={openLogin} setOpenLogin={setOpenLogin} />
+      </section>
+    </main>
   );
 }
 

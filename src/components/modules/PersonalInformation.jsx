@@ -82,7 +82,7 @@ function PersonalInformation() {
       </div>
       <div className={styles.innerContainer}>
         <div className={styles.inputContainer}>
-          {!isEdit && <span>Full Name</span>}
+          <span>Full Name</span>
 
           {isEdit ? (
             // <TextInput
@@ -118,7 +118,7 @@ function PersonalInformation() {
           )}
         </div>
         <div className={styles.inputContainer}>
-          {!isEdit && <span>National ID</span>}
+          <span>National ID</span>
 
           {isEdit ? (
             <TextInput
@@ -132,7 +132,7 @@ function PersonalInformation() {
           )}
         </div>
         <div className={styles.inputContainer}>
-          {!isEdit && <span>Gender</span>}
+          <span>Gender</span>
 
           {isEdit ? (
             <select
@@ -169,11 +169,13 @@ function PersonalInformation() {
                 <DatePicker
                   locale="en"
                   round="x4"
-                  accentColor="#6374ae"
+                  accentColor="#197b4b"
                   direction="rtl"
-                  position="center"
+                  position="right"
                   maxDate={new Date()}
-                  value={field.value}
+                  inputClass={styles.datePickerInput}
+                  inputAttributes={{ "aria-label": "Date of Birth" }}
+                  className={styles.datePickerCalendar}
                   onChange={(value) => {
                     field.onChange(value);
                   }}

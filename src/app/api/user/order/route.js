@@ -20,21 +20,15 @@ export async function POST(req) {
       method: "POST",
       headers: {
         Authorization: `Bearer ${accessToken}`,
-        "Content-Type": " application/json ",
+        "Content-Type": "application/json",
       },
       body: JSON.stringify(body),
     });
-    if (!res.ok) {
-      return NextResponse.json(
-        { error:"Something went wrong." },
-        { status: res.status }
-      );
-    }
     const data = await res.json();
-    return NextResponse.json({ data });
+    return NextResponse.json(res.ok ? { data } : data, { status: res.status });
   } catch (error) {
     return NextResponse.json(
-      { error: "Connection error." },
+      { message: "Connection error." },
       { status: 500 }
     );
   }

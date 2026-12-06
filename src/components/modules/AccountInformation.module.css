@@ -1,51 +1,74 @@
 .container {
-  border: 1px solid rgba(0, 0, 0, 0.25);
-  padding: 1rem;
-  border-radius: 8px;
+  min-width: 0;
+  padding: clamp(2rem, 3vw, 3rem);
+  border: 1px solid #e9e6dd;
+  border-radius: 1.6rem;
+  background: #fff;
+  box-shadow: 0 1rem 3rem rgba(20, 44, 73, 0.06);
 }
+
 .container h2 {
-  font-size: 20px;
-  font-weight: 400;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid #edf0eb;
+  color: #142c49;
+  font-size: 2.1rem;
+  font-weight: 700;
 }
+
 .innerContainer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
   margin-top: 2rem;
-}
-
-.innerContainer button{
-  padding: 1rem 4rem;
-  margin-top: 1rem;
-}
-
-.innerContainer .btn {
-  background-color: inherit;
-  padding: 2rem;
-  cursor: pointer;
-  color: rgb(90, 143, 240);
-  font-size: 16;
-  font-weight: 400;
 }
 
 .inputContainer {
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 1rem;
-  font-size: 14px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.7rem;
 }
-.inputContainer input {
-  flex: 1;
+
+.inputContainer span {
+  color: #607187;
+  font-size: 1.3rem;
+  font-weight: 500;
 }
+
 .inputContainer p {
-  color: rgba(0, 0, 0, 0.5);
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  padding: 0 1.2rem;
+  border: 1px solid #e8ece8;
+  border-radius: 0.8rem;
+  background: #fffdf8;
+  color: #142c49;
+  font-size: 1.45rem;
+  overflow-wrap: anywhere;
 }
 
-@media screen and (min-width: 530px) {
-  
-  .innerContainer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex: 1;
-  }
+.innerContainer button {
+  align-self: end;
+  min-height: 4.5rem;
+  padding: 0 2.4rem;
+  font-size: 1.4rem;
 }
 
+.innerContainer .btn {
+  border: 1px solid #197b4b;
+  border-radius: 0.8rem;
+  background: transparent;
+  color: #197b4b;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.innerContainer .btn:hover { background: #197b4b; color: #fff; }
+
+@media (max-width: 600px) {
+  .innerContainer { grid-template-columns: 1fr; gap: 1.2rem; }
+  .container h2 { font-size: 1.9rem; }
+}

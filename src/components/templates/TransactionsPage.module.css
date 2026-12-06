@@ -1,29 +1,154 @@
-.noTransactions{
-  font-size: 18px;
-  font-weight: 500;
-  color:rgba(0,0,0,0.25) ;
-  
+.page { min-width: 0; color: #142c49; }
+
+.heading {
+  margin-bottom: 2.8rem;
+  padding: clamp(2.4rem, 4vw, 4rem);
+  border-radius: 1.8rem;
+  background: linear-gradient(125deg, #fff6e2 0%, #f5f7ef 100%);
 }
 
-.container{
-  border: 1px solid rgba(0,0,0,0.12);
+.eyebrow {
+  margin-bottom: 0.8rem;
+  color: #197b4b;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.heading h1 {
+  color: #142c49;
+  font-size: clamp(3.2rem, 4vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.heading h1 span { color: #197b4b; }
+
+.description {
+  max-width: 58rem;
+  margin-top: 1rem;
+  color: #405674;
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
+
+.tableWrap {
   width: 100%;
-  /* min-width: 600px; */
-  overflow: hidden;
-  border-radius: 8px;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 12px;
-  overflow-x: scroll;
+  overflow-x: auto;
+  border: 1px solid #e9e6dd;
+  border-radius: 1.4rem;
+  background: #fff;
+  box-shadow: 0 1rem 3rem rgba(20, 44, 73, 0.06);
+  scrollbar-color: #b7d4c1 #f4f7f1;
 }
 
-.container th{
-    padding: 1rem;
-    background-color:rgba(0,0,0,0.12) ;
-    font-weight: bold;
- 
+.container {
+  width: 100%;
+  min-width: 62rem;
+  border-collapse: collapse;
+  color: #304761;
+  font-size: 1.45rem;
+  text-align: left;
 }
-.container tbody td{
-    padding: 1rem;
-    text-align: center;
+
+.container th {
+  padding: 1.8rem 2rem;
+  background: #f4f7f1;
+  color: #142c49;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.container td {
+  padding: 1.8rem 2rem;
+  border-top: 1px solid #edf0eb;
+  vertical-align: middle;
+}
+
+.container tbody tr { transition: background 0.18s ease; }
+.container tbody tr:hover { background: #fffdf8; }
+.amount { color: #197b4b; font-weight: 700; white-space: nowrap; }
+
+.type {
+  display: inline-flex;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: #eaf4ec;
+  color: #197b4b;
+  font-size: 1.25rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.emptyState {
+  display: flex;
+  min-height: 24rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  border: 1px solid #e9e6dd;
+  border-radius: 1.4rem;
+  background: #fff;
+  box-shadow: 0 1rem 3rem rgba(20, 44, 73, 0.06);
+  text-align: center;
+}
+
+.emptyIcon {
+  display: grid;
+  width: 5.2rem;
+  height: 5.2rem;
+  margin-bottom: 1.6rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #eaf4ec;
+  color: #197b4b;
+  font-size: 2.5rem;
+}
+
+.emptyState h2 { color: #142c49; font-size: 2rem; font-weight: 700; }
+.emptyState p { margin-top: 0.8rem; color: #607187; font-size: 1.45rem; line-height: 1.6; }
+
+@media (max-width: 767px) {
+  .page, .tableWrap, .emptyState { width: 100%; max-width: 100%; min-width: 0; }
+  .heading { margin-bottom: 2rem; padding: 2rem; border-radius: 1.4rem; }
+  .description { font-size: 1.45rem; }
+  .tableWrap { overflow: hidden; }
+  .container, .container tbody, .container tr, .container td { display: block; width: 100%; min-width: 0; }
+  .container { font-size: 1.35rem; }
+  .container thead { display: none; }
+  .container tbody { padding: 1rem; }
+  .container tr {
+    margin-bottom: 1rem;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid #edf0eb;
+    border-radius: 1rem;
+    background: #fff;
+  }
+  .container tr:last-child { margin-bottom: 0; }
+  .container td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding: 1rem 0;
+    border-top: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .container td + td { border-top: 1px solid #f0f2ef; }
+  .container td::before {
+    flex: 0 0 auto;
+    color: #607187;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: left;
+  }
+  .container td:nth-child(1)::before { content: "Date & time"; }
+  .container td:nth-child(2)::before { content: "Price"; }
+  .container td:nth-child(3)::before { content: "Transaction type"; }
+  .container td:nth-child(4)::before { content: "Order number"; }
 }

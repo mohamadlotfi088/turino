@@ -140,16 +140,17 @@
 
 @media (max-width: 900px) {
   .TouresContainer > * { flex-basis: 48%; }
-  .expandedTours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .expandedTours, .TouresContainer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  
 }
 
 @media (max-width: 600px) {
   .container { width: calc(100% - 3.2rem); }
-  .search { margin-top: -7rem; }
+  .search { margin-top: -25rem; }
   .toursSection { padding-bottom: 4rem; }
   .sectionHeading { margin-bottom: 1.6rem; }
   .TouresContainer { gap: 1.4rem; margin-right: -1.6rem; padding-right: 1.6rem; }
   .TouresContainer > * { flex-basis: 82%; }
-  .expandedTours { grid-template-columns: 1fr; gap: 1.6rem; margin-right: 0; padding-right: 0; }
+  .expandedTours, .TouresContainer { grid-template-columns: 1fr; gap: 1.6rem; margin-right: 0; padding-right: 0; }
   .carouselControls button { width: 3.6rem; height: 3.6rem; }
 }

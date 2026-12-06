@@ -1,80 +1,159 @@
-  .container {
-    border: 1px solid rgba(0, 0, 0, 0.25);
-    padding: 1rem;
-    border-radius: 5px;
-  }
-  .title{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  
-  .container h2 {
-    font-size: 20px;
-    font-weight: 400;
-  }
-  
-  .innerContainer {
-    padding:1rem 2rem;
-    font-size: 16px;
-    margin-bottom: 3rem;
-  }
-  
-  .title button {
-    background-color: inherit;
-    padding: 2rem;
-    cursor: pointer;
-    color: rgb(90, 143, 240);
-    font-size: 16;
-    font-weight: 400;
-  }
-  
-  .inputContainer {
-    /* position:absolute; */
-    margin-top: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-  }
-  .inputContainer p{
-    color:rgba(0, 0, 0, 0.5) ;
-  }
-  .birthDate{
-    border: 1px solid rgba(0, 0, 0, 0.25) ;
-    width: 27rem;
-    padding: 0.5rem;
-    border-radius: 5px;
-    cursor: pointer;
-    color: rgba(0, 0, 0, 0.5);
-  }
-  
+.container {
+  min-width: 0;
+  padding: clamp(2rem, 3vw, 3rem);
+  border: 1px solid #e9e6dd;
+  border-radius: 1.6rem;
+  background: #fff;
+  box-shadow: 0 1rem 3rem rgba(20, 44, 73, 0.06);
+}
 
-  .container .selectGender
-  {
-    background-color:inherit;
-    border: 1px solid rgba(0, 0, 0, 0.25) ;
-    width: 17rem;
-    padding: 1rem;
-    border-radius: 5px;
-    cursor: pointer;
-    color: rgba(0, 0, 0, 0.5);
-  }
-  .control{
-    border-top: 1px solid rgba(0, 0, 0, 0.25);
-    
-  }
-  .control button{
-    padding: 1rem 4rem;
-    margin: 1rem;
-  }
-  
-  @media screen and (min-width: 768px) {
-  
-    .innerContainer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-  }
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid #edf0eb;
+}
+
+.container h2 {
+  color: #142c49;
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+
+.title button {
+  padding: 0.8rem 1.4rem;
+  border: 1px solid #197b4b;
+  border-radius: 0.8rem;
+  background: transparent;
+  color: #197b4b;
+  font-size: 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.title button:hover { background: #197b4b; color: #fff; }
+
+.innerContainer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+  padding: 2rem 0;
+  font-size: 1.5rem;
+}
+
+.inputContainer {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.7rem;
+}
+
+.inputContainer > div { width: 100%; min-width: 0; }
+
+.inputContainer > div input,
+.datePickerInput {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+  padding: 0 1.2rem;
+  border: 1px solid #dce3df;
+  border-radius: 0.8rem;
+  background: #fffdf8;
+  color: #142c49;
+  font-family: inherit;
+  font-size: 1.45rem;
+  line-height: normal;
+  box-shadow: inset 0 1px 2px rgba(20, 44, 73, 0.025);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.inputContainer > div input:focus,
+.datePickerInput:focus {
+  border-color: #197b4b;
+  box-shadow: 0 0 0 3px rgba(25, 123, 75, 0.12);
+  outline: none;
+}
+
+.inputContainer > div label { display: none; }
+
+.inputContainer > span {
+  color: #607187;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.inputContainer p {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  padding: 0 1.2rem;
+  border: 1px solid #e8ece8;
+  border-radius: 0.8rem;
+  background: #fffdf8;
+  color: #142c49;
+  font-size: 1.45rem;
+  overflow-wrap: anywhere;
+}
+
+.birthDate {
+  min-height: 0;
+}
+
+.birthDate .datePickerInput { cursor: pointer; }
+
+.datePickerCalendar.datePickerCalendar {
+  z-index: 1000;
+  width: 32rem;
+  min-height: 37.2rem;
+  border: 1px solid #e5eae4;
+  border-radius: 1.6rem;
+  background: #fff;
+  box-shadow: 0 1.8rem 4.5rem rgba(20, 44, 73, 0.2);
+  color: #142c49;
+  font-family: inherit;
+}
+
+.datePickerCalendar.datePickerCalendar :global(.zm-DaysButton),
+.datePickerCalendar.datePickerCalendar :global(.zm-YearPickerButton) {
+  font-family: inherit;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.datePickerCalendar.datePickerCalendar :global(.zm-DaysButton):hover,
+.datePickerCalendar.datePickerCalendar :global(.zm-YearPickerButton):hover {
+  background-color: #eaf4ec;
+  color: #197b4b;
+}
+
+.container .selectGender {
+  width: 100%;
+  height: 4.5rem;
+  padding: 0 1.2rem;
+  border: 1px solid #dce3df;
+  border-radius: 0.8rem;
+  background: #fffdf8;
+  color: #142c49;
+  font-size: 1.45rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.control {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid #edf0eb;
+}
+
+.control button { min-width: 10rem; padding: 1rem 2rem; font-size: 1.4rem; }
+
+@media (max-width: 600px) {
+  .innerContainer { grid-template-columns: 1fr; gap: 1.2rem; }
+  .container h2 { font-size: 1.9rem; }
+  .control button { flex: 1; min-width: 0; }
+}

@@ -7,7 +7,7 @@
 
 .comboInput {
   width: 100%;
- 
+ background-color: inherit;
 }
 
 .comboOptions {
