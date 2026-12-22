@@ -3,6 +3,7 @@ import Link from "next/link";
 import styles from "./Tour.module.css";
 import { getDuration } from "@/utils/getDuration";
 import shortText from "@/utils/shortText";
+import { formatPrice } from "@/utils/formatPrice";
 
 function Tour({ tour }) {
   const tourUrl = `/tourDetails/${tour.id}`;
@@ -40,7 +41,7 @@ function Tour({ tour }) {
         </div>
       </Link>
       <div className={styles.tourFooter}>
-        <p className={styles.price}><span>From</span><strong>${tour.price}</strong><span>per person</span></p>
+        <p className={styles.price}><span>From</span><strong>{formatPrice(tour.price)}</strong><span>per person</span></p>
         <Link href={tourUrl} className={styles.bookLink}>View tour <span aria-hidden="true">&gt;</span></Link>
       </div>
     </article>

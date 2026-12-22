@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import app from "@/services/httpService";
 import styles from "./MyTourDetails.module.css";
+import { formatPrice } from "@/utils/formatPrice";
 
 const formatDate = (value) =>
   new Date(value).toLocaleDateString("en-US", {
@@ -262,7 +263,7 @@ function MyTourDetails({ tour, onClose, onChanged }) {
               <strong>Cancel this reservation?</strong>
               <p>
                 {passengerCount} seat{passengerCount > 1 ? "s" : ""} will be released and{" "}
-                {tour.totalPrice}$ will be refunded. This cannot be undone.
+                {formatPrice(tour.totalPrice)} will be refunded. This cannot be undone.
               </p>
             </div>
           )}
@@ -274,12 +275,12 @@ function MyTourDetails({ tour, onClose, onChanged }) {
             {mode === "edit" ? (
               <>
                 Total ({form.passengers.length + 1} traveler{form.passengers.length ? "s" : ""})
-                <strong>{Number(tour.price) * (form.passengers.length + 1)}$</strong>
+                <strong>{formatPrice(Number(tour.price) * (form.passengers.length + 1))}</strong>
               </>
             ) : (
               <>
                 Total ({passengerCount} traveler{passengerCount > 1 ? "s" : ""})
-                <strong>{tour.totalPrice}$</strong>
+                <strong>{formatPrice(tour.totalPrice)}</strong>
               </>
             )}
           </p>

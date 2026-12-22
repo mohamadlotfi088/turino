@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import app from "@/services/httpService";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { formatPrice } from "@/utils/formatPrice";
 
 const emptyPassenger = { fullName: "", nationalCode: "", gender: "", birthDate: "" };
 
@@ -143,7 +144,7 @@ function RegistrationPage({ user, basket }) {
         </div>
         <div className={styles.basketPrice}>
           <p>Total ({passengerCount} {passengerCount === 1 ? "passenger" : "passengers"}):</p>
-          <span>{totalPrice}$</span>
+          <span>{formatPrice(totalPrice)}</span>
         </div>
         <button onClick={handleSubmit} disabled={isBooking}>Complete Booking</button>
       </div>

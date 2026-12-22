@@ -16,6 +16,7 @@ import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import LoginModal from "@/modules/LoginModal";
+import { formatPrice } from "@/utils/formatPrice";
 
 function TourDetailsPage({ data }) {
   const [openLogin, setOpenLogin] = useState(false);
@@ -68,7 +69,7 @@ function TourDetailsPage({ data }) {
     { label: "Capacity", value: `${data.availableSeats} People`, Icon: ProfileUser },
     {
       label: "Insurance",
-      value: data.insurance ? "Included · 50,000 Dinars" : "Not included",
+      value: data.insurance ? `Included · ${formatPrice(50000)}` : "Not included",
       Icon: Secure,
     },
   ];
@@ -114,7 +115,7 @@ function TourDetailsPage({ data }) {
 
           <aside className={styles.booking} aria-label="Book this tour">
             <p className={styles.bookingLabel}>Price per traveler</p>
-            <p className={styles.price}><strong>{data.price}</strong><span>$</span></p>
+            <p className={styles.price}><strong>{formatPrice(data.price)}</strong></p>
             <button onClick={handleBookingTour} disabled={isSoldOut}>
               {isSoldOut ? "Fully booked" : "Book this tour"}
             </button>

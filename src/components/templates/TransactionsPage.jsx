@@ -1,4 +1,5 @@
 import styles from "./TransactionsPage.module.css";
+import { formatPrice } from "@/utils/formatPrice";
 
 function TransactionsPage({ transactions }) {
   return (
@@ -30,7 +31,7 @@ function TransactionsPage({ transactions }) {
               {transactions.map((t) => (
                 <tr key={t.id}>
                   <td>{new Date(t.createdAt).toLocaleDateString("en-US")}</td>
-                  <td className={styles.amount}>{t.amount}$</td>
+                  <td className={styles.amount}>{formatPrice(t.amount)}</td>
                   <td><span className={styles.type}>{t.type === "Refund" ? "Refund" : "Tour booking"}</span></td>
                   <td>Order {t.id.slice(1, 8)}</td>
                 </tr>

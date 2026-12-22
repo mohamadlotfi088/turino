@@ -22,8 +22,10 @@ export async function PUT(req) {
       body: JSON.stringify(body),
     });
     if (!res.ok) {
+      // Pass the backend's message on (e.g. "This tour is fully booked.")
+      const errorData = await res.json().catch(() => ({}));
       return NextResponse.json(
-        { error:"Something went wrong." },
+        { message: errorData.message || "Something went wrong." },
         { status: res.status }
       );
     }
