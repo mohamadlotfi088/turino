@@ -31,7 +31,7 @@ function TransactionsPage({ transactions }) {
                 <tr key={t.id}>
                   <td>{new Date(t.createdAt).toLocaleDateString("en-US")}</td>
                   <td className={styles.amount}>{t.amount}$</td>
-                  <td><span className={styles.type}>Tour booking</span></td>
+                  <td><span className={styles.type}>{t.type === "Refund" ? "Refund" : "Tour booking"}</span></td>
                   <td>Order {t.id.slice(1, 8)}</td>
                 </tr>
               ))}

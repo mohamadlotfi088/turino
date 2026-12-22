@@ -14,15 +14,28 @@ import Secure from "@/public/icons/Secure";
 import app from "@/services/httpService";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import LoginModal from "@/modules/LoginModal";
 
 function TourDetailsPage({ data }) {
   const [openLogin, setOpenLogin] = useState(false);
   const duration = getDuration(data?.startDate, data?.endDate);
   const router = useRouter();
+  const isSoldOut = Number(data?.availableSeats) <= 0;
+  const [showSoldOut, setShowSoldOut] = useState(isSoldOut);
+
+  // Close the "fully booked" modal with the Escape key
+  useEffect(() => {
+    if (!showSoldOut) return;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setShowSoldOut(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showSoldOut]);
 
   const handleBookingTour = async () => {
+    if (isSoldOut) return;
     try {
       const res = await app.put("/api/tour/booking", data.id);
       if (res.status === 200) {
@@ -102,12 +115,40 @@ function TourDetailsPage({ data }) {
           <aside className={styles.booking} aria-label="Book this tour">
             <p className={styles.bookingLabel}>Price per traveler</p>
             <p className={styles.price}><strong>{data.price}</strong><span>$</span></p>
-            <button onClick={handleBookingTour}>Book this tour</button>
+            <button onClick={handleBookingTour} disabled={isSoldOut}>
+              {isSoldOut ? "Fully booked" : "Book this tour"}
+            </button>
             <p className={styles.bookingNote}>Secure your place and get ready for your next adventure.</p>
           </aside>
         </div>
       <LoginModal openLogin={openLogin} setOpenLogin={setOpenLogin} />
       </section>
+      {isSoldOut && showSoldOut && (
+        <div className={styles.modalOverlay} onClick={() => setShowSoldOut(false)}>
+          <div
+            className={styles.modal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="sold-out-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className={styles.modalIcon} aria-hidden="true">!</div>
+            <h3 id="sold-out-title">This tour is fully booked</h3>
+            <p>
+              All seats for <strong>{data.title}</strong> have been taken, so it can no
+              longer be booked. Please choose another tour.
+            </p>
+            <div className={styles.modalActions}>
+              <button type="button" className={styles.modalCancel} onClick={() => setShowSoldOut(false)}>
+                Close
+              </button>
+              <button type="button" className={styles.modalConfirm} onClick={() => router.push("/")}>
+                Browse other tours
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

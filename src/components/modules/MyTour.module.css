@@ -1,4 +1,8 @@
 .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
   min-width: 0;
   padding: 2.2rem 2.4rem;
   border: 1px solid #e9e6dd;
@@ -8,14 +12,7 @@
   color: #142c49;
 }
 
-.header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.6rem;
-  padding-bottom: 1.8rem;
-  border-bottom: 1px solid #edf0eb;
-}
+.titleGroup { min-width: 0; }
 
 .eyebrow {
   margin-bottom: 0.5rem;
@@ -34,52 +31,38 @@
   overflow-wrap: anywhere;
 }
 
-.status {
-  flex: 0 0 auto;
-  padding: 0.7rem 1.2rem;
-  border-radius: 999px;
-  font-size: 1.2rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.completed { background: #eaf4ec; color: #197b4b; }
-.inProgress { background: #fff3d7; color: #946400; }
-
-.details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.8rem 2.4rem;
-  padding: 2rem 0;
-}
-
-.detail { min-width: 0; }
-.label { display: block; margin-bottom: 0.6rem; color: #607187; font-size: 1.25rem; }
-.detail p { color: #304761; font-size: 1.45rem; line-height: 1.5; overflow-wrap: anywhere; }
-.routeArrow { padding: 0 0.4rem; color: #197b4b; font-weight: 700; }
-
-.footer {
+.destination {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.4rem;
-  padding-top: 1.6rem;
-  border-top: 1px solid #edf0eb;
-  color: #607187;
-  font-size: 1.35rem;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  color: #304761;
+  font-size: 1.45rem;
 }
 
-.footer strong { margin-left: 0.6rem; color: #142c49; font-weight: 700; }
-.footer .amount strong { color: #197b4b; font-size: 1.9rem; }
-.amount strong span { margin-left: 0.3rem; font-size: 1.4rem; }
+.destination span { color: #607187; font-size: 1.25rem; }
+
+.detailsButton {
+  flex: 0 0 auto;
+  padding: 1rem 2.2rem;
+  border: 1px solid #197b4b;
+  border-radius: 0.9rem;
+  background: #fff;
+  color: #197b4b;
+  font-size: 1.45rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.detailsButton:hover { background: #197b4b; color: #fff; }
 
 @media (max-width: 767px) {
   .container { width: 100%; max-width: 100%; }
 }
 
 @media (max-width: 600px) {
-  .container { padding: 1.8rem; }
+  .container { padding: 1.8rem; align-items: flex-start; flex-direction: column; }
   .titleGroup h2 { font-size: 1.9rem; }
-  .details { grid-template-columns: 1fr; gap: 1.3rem; padding: 1.6rem 0; }
-  .footer { align-items: flex-start; flex-direction: column; }
+  .detailsButton { width: 100%; }
 }

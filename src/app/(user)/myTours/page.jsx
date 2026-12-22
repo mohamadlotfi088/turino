@@ -4,7 +4,7 @@ import { useAuth } from "@/providers/AuthContext";
 import app from "@/services/httpService";
 import MytoursPage from "@/templates/MytoursPage";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 function MyTours() {
@@ -12,22 +12,21 @@ function MyTours() {
   const [tours, setTours] = useState([]);
   const router = useRouter();
 
-  useEffect(() => {
-    async function fetchTours() {
-      try {
-        const res = await app.get(`/api/user/tours`);
-        
-        
-        setTours(res.data.data);
-      } catch (error) {
-        toast.error(error.message, {
-          style: { fontSize: "16px" },
-        });
-        setTours([]);
-      }
+  const fetchTours = useCallback(async () => {
+    try {
+      const res = await app.get(`/api/user/tours`);
+      setTours(res.data.data);
+    } catch (error) {
+      toast.error(error.message, {
+        style: { fontSize: "16px" },
+      });
+      setTours([]);
     }
-    fetchTours();
   }, []);
+
+  useEffect(() => {
+    fetchTours();
+  }, [fetchTours]);
 
   useEffect(() => {
     async function getUser() {
@@ -41,7 +40,7 @@ function MyTours() {
   }, [router]);
 
   if (!user) return null;
-  return <MytoursPage tours={tours} />;
+  return <MytoursPage tours={tours} onChanged={fetchTours} />;
 }
 
 export default MyTours;

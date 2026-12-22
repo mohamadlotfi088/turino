@@ -106,6 +106,27 @@
 
 .birthDate .datePickerInput { cursor: pointer; }
 
+/* Native date input (reservation page) - same look as the passengers' date field */
+.nativeDateInput {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 4.4rem;
+  padding: 0 1rem;
+  border: 1px solid #dce3df;
+  border-radius: 0.8rem;
+  background: #fffdf8;
+  color: #142c49;
+  font-family: inherit;
+  font-size: 1.3rem;
+}
+
+.nativeDateInput:focus {
+  border-color: #197b4b;
+  box-shadow: 0 0 0 3px rgba(25, 123, 75, 0.12);
+  outline: none;
+}
+
 .datePickerCalendar.datePickerCalendar {
   z-index: 1000;
   width: 32rem;

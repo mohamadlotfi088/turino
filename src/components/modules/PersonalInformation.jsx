@@ -7,7 +7,9 @@ import { toPersianNumbers } from "@/utils/toPersionNumber";
 import { DatePicker } from "zaman";
 import { yupResolver } from "@hookform/resolvers/yup";
 
-function PersonalInformation() {
+// nativeDateInput: use the browser's own date input (same as the passengers form
+// on the reservation page) instead of the zaman DatePicker used on the profile page.
+function PersonalInformation({ nativeDateInput = false }) {
   const [isEdit, setIsEdit] = useState(false);
   const { user, editUser } = useAuth();
 
@@ -55,7 +57,10 @@ function PersonalInformation() {
   
       if (!firstName || !lastName) return;
   
-      const birthDate = formatToYMD(data.birthDate?.value);
+      // Native date input gives a "YYYY-MM-DD" string; the zaman DatePicker gives { value: Date }.
+      const birthDate = nativeDateInput
+        ? data.birthDate || undefined
+        : formatToYMD(data.birthDate?.value);
   
       const editedData = {
         ...data,
@@ -161,27 +166,39 @@ function PersonalInformation() {
           <span>Date of Birth</span>
 
           {isEdit ? (
-            <Controller
-              control={control}
-              name="birthDate"
-              id="birthDate"
-              render={({ field }) => (
-                <DatePicker
-                  locale="en"
-                  round="x4"
-                  accentColor="#197b4b"
-                  direction="rtl"
-                  position="right"
-                  maxDate={new Date()}
-                  inputClass={styles.datePickerInput}
-                  inputAttributes={{ "aria-label": "Date of Birth" }}
-                  className={styles.datePickerCalendar}
-                  onChange={(value) => {
-                    field.onChange(value);
-                  }}
-                />
-              )}
-            />
+            nativeDateInput ? (
+              <input
+                type="date"
+                id="birthDate"
+                className={styles.nativeDateInput}
+                max={new Date().toISOString().slice(0, 10)}
+                defaultValue={user.birthDate?.slice(0, 10) || ""}
+                aria-label="Date of Birth"
+                {...register("birthDate")}
+              />
+            ) : (
+              <Controller
+                control={control}
+                name="birthDate"
+                id="birthDate"
+                render={({ field }) => (
+                  <DatePicker
+                    locale="en"
+                    round="x4"
+                    accentColor="#197b4b"
+                    direction="rtl"
+                    position="right"
+                    maxDate={new Date()}
+                    inputClass={styles.datePickerInput}
+                    inputAttributes={{ "aria-label": "Date of Birth" }}
+                    className={styles.datePickerCalendar}
+                    onChange={(value) => {
+                      field.onChange(value);
+                    }}
+                  />
+                )}
+              />
+            )
           ) : (
             <p>
               {user.birthDate

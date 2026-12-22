@@ -1,7 +1,7 @@
 import styles from "./MyToursPage.module.css";
 import MyTour from "@/modules/MyTour";
 
-function MytoursPage({ tours }) {
+function MytoursPage({ tours, onChanged }) {
   return (
     <main className={styles.page}>
       <header className={styles.heading}>
@@ -18,8 +18,8 @@ function MytoursPage({ tours }) {
         </div>
       ) : (
         <div className={styles.container}>
-          {tours.map((tour, index) => (
-            <MyTour tour={tour} key={index} />
+          {tours.map((tour) => (
+            <MyTour tour={tour} key={tour.orderId || tour.id} onChanged={onChanged} />
           ))}
         </div>
       )}
