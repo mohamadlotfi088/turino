@@ -9,13 +9,6 @@ import {
   ComboboxOptions,
 } from "@headlessui/react";
 
-const staredCities = [
-  { id: 1, name: "tehran", value: "tehran" },
-  { id: 2, name: "sanandaj", value: "sanandaj" },
-  { id: 10, name: "tabriz", value: "tabriz" },
-  { id: 11, name: "shiraz", value: "shiraz" },
-];
-
 function ComboInput({ data, label, value, onChange }) {
   const [query, setQuery] = useState("");
   const destinations = data?.map((t) => t.destination) || [];
@@ -30,7 +23,7 @@ function ComboInput({ data, label, value, onChange }) {
 
   const filteredCities =
     query.trim() === ""
-      ? staredCities
+      ? cities
       : cities.filter((city) =>
           city.value.trim().toLowerCase().includes(query.trim().toLowerCase())
         );
@@ -48,7 +41,7 @@ function ComboInput({ data, label, value, onChange }) {
         />
 
         <ComboboxOptions className={styles.comboOptions}>
-          <p>Popular Routes</p>
+          <p>Cities</p>
           {filteredCities.length === 0 ? (
             <div className={styles.notFound}>No results found</div>
           ) : (

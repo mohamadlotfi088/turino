@@ -26,7 +26,7 @@ export async function POST() {
     if (!res.ok) {
       return NextResponse.json(
         { message: "Invalid token."},
-        { status: 400 }
+        { status: 401 }
       );
     }
 

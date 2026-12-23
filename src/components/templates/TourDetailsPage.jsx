@@ -45,7 +45,9 @@ function TourDetailsPage({ data }) {
       }
     } catch (error) {
       console.log(error);
-      if (error.status === 400 || error.status === 401 ) setOpenLogin(true);
+      // 401/403: not logged in or session expired. Anything else: show the reason.
+      if (error.status === 401 || error.status === 403) setOpenLogin(true);
+      else toast.error(error.message || "Unable to book this tour.");
     }
   };
 

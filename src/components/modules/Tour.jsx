@@ -15,6 +15,7 @@ function Tour({ tour }) {
     day: "numeric",
   });
   const options = Array.isArray(tour.options) ? tour.options.join(" ") : "";
+  const isFull = Number(tour.availableSeats) <= 0;
 
   return (
     <article className={styles.tour}>
@@ -28,6 +29,7 @@ function Tour({ tour }) {
             alt={tour.title}
             unoptimized
           />
+          {isFull && <span className={styles.fullBadge}>Fully Booked</span>}
           {destination && <span className={styles.destination}>{destination}</span>}
         </div>
         <div className={styles.desc}>

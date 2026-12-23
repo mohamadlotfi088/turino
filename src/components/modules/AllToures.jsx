@@ -13,6 +13,7 @@ import SkeletonDots from "@/ui/Skeleton";
 function AllToures() {
   const toursRef = useRef(null);
   const [data, setData] = useState([]);
+  const [total, setTotal] = useState(0);
   const [cityOptions, setCityOptions] = useState([]);
   const [moreTours, setMoreTours] = useState(false);
   const [search, setSearch] = useState({
@@ -58,6 +59,7 @@ function AllToures() {
       }
       const tours = moreTours ? res.data : res.data.slice(0, 4);
       setData(tours);
+      setTotal(res.data.length);
     } catch (error) {
       toast.error("Failed to Load Tours");
     }
@@ -97,7 +99,7 @@ function AllToures() {
             </p>
           )}
         </div>
-        {!!data.length ? (
+        {total > 4 ? (
           <button className={styles.seeMore} type="button" onClick={() => setMoreTours((is) => !is)}>
             {moreTours ? "Show Less" : "Show More"}
             <span className={moreTours ? styles.arrow : ""}><ArrowDown /></span>

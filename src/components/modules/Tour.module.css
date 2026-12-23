@@ -45,6 +45,19 @@
   white-space: nowrap;
 }
 
+.fullBadge {
+  position: absolute;
+  left: 1.2rem;
+  top: 1.2rem;
+  z-index: 1;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: #c0392b;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
 .desc { padding: 1.5rem 1.6rem 1rem; }
 
 .route {

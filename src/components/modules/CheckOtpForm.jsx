@@ -23,7 +23,8 @@ function CheckOtpForm({ resendOtp, mobile, setOpenLogin }) {
     };
   }, [time]);
 
-  const checkOtpHandler = async () => {
+  const checkOtpHandler = async (event) => {
+    event?.preventDefault();
    
     try {
       const res = await app.post(`/api/auth/check-otp`, {

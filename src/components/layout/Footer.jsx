@@ -10,15 +10,15 @@ function Footer() {
           <div className={styles.footer__columns}>
             <ul>
               <h3>Tourino</h3>
-              <li><Link href="/">About Us</Link></li>
-              <li><Link href="/">Contact Us</Link></li>
-              <li><Link href="/">Why Tourino</Link></li>
+              <li><Link href="/#features">About Us</Link></li>
+              <li><Link href="/#contact">Contact Us</Link></li>
+              <li><Link href="/#features">Why Tourino</Link></li>
               <li><Link href="/">Travel Insurance</Link></li>
             </ul>
 
             <ul>
               <h3>Customer Service</h3>
-              <li><Link href="/">Online Support</Link></li>
+              <li><Link href="/#contact">Online Support</Link></li>
               <li><Link href="/">Booking Guide</Link></li>
               <li><Link href="/">Cancellation & Refund Policy</Link></li>
               <li><Link href="/">FAQ</Link></li>
@@ -42,7 +42,7 @@ function Footer() {
                 width={1000}
                 height={700}
               />
-              <p>Customer Support: 021-8574</p>
+              <p>Customer Support: +1-498-555</p>
             </div>
           </div>
         </div>
