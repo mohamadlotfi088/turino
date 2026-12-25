@@ -118,17 +118,21 @@ src/
  
 ### Main page
  
-<img width="547" alt="Main page" src="https://github.com/user-attachments/assets/2f6a3fb3-1fbe-42d4-9f4b-14a6201de516" />
+<img width="646" height="899" alt="11" src="https://github.com/user-attachments/assets/48538741-ff4b-4f3a-b0a4-d908a3d94bc4" />
+
  
 ### Login modal
  
-<img width="800" alt="Login modal" src="https://github.com/user-attachments/assets/53326590-71fb-41c5-a576-97452d9426e0" />
+<img width="950" height="738" alt="13" src="https://github.com/user-attachments/assets/b233740e-b47a-417c-a304-e86cc5c92307" />
+
  
 ### Booking page
  
-<img width="800" alt="Booking page" src="https://github.com/user-attachments/assets/91861612-6d0f-4c65-90b4-34143d273cb1" />
+<img width="967" height="739" alt="12" src="https://github.com/user-attachments/assets/46d99fda-8dbc-45da-acc5-ac7075213767" />
+
  
 ### User profile page
  
-<img width="800" alt="User profile page" src="https://github.com/user-attachments/assets/bb0e927d-3e59-4610-91ac-0147b06fb9cd" />
+<img width="1735" height="749" alt="14" src="https://github.com/user-attachments/assets/723c7a2d-9124-4780-bb08-c3d3f8e343bf" />
+
  
