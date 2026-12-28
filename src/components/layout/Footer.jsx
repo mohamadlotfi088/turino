@@ -42,7 +42,7 @@ function Footer() {
                 width={1000}
                 height={700}
               />
-              <p>Customer Support: +1-498-555</p>
+              {/* <p>Customer Support: +1-498-555</p> */}
             </div>
           </div>
         </div>

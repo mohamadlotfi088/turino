@@ -23,7 +23,7 @@ function PhoneContainer() {
 
       <div className={styles.phone}>
         <p>
-          <span>+1-498-555</span>
+          {/* <span>+1-498-555</span> */}
           <FillCallIcon />
         </p>
         <button>More Information</button>
