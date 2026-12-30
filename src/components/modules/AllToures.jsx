@@ -13,6 +13,8 @@ import SkeletonDots from "@/ui/Skeleton";
 function AllToures() {
   const toursRef = useRef(null);
   const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
   const [total, setTotal] = useState(0);
   const [cityOptions, setCityOptions] = useState([]);
   const [moreTours, setMoreTours] = useState(false);
@@ -23,6 +25,8 @@ function AllToures() {
   });
 
   const fetchTours = useCallback(async () => {
+    setIsLoading(true);
+    setHasError(false);
     try {
       const params = new URLSearchParams();
 
@@ -61,7 +65,10 @@ function AllToures() {
       setData(tours);
       setTotal(res.data.length);
     } catch (error) {
+      setHasError(true);
       toast.error("Failed to Load Tours");
+    } finally {
+      setIsLoading(false);
     }
   }, [moreTours, search]);
 
@@ -92,6 +99,14 @@ function AllToures() {
         >
           {!!data.length ? (
             data.map((tour) => <Tour tour={tour} key={tour.id} />)
+          ) : isLoading ? (
+            <p className={styles.notour} role="status">
+              Loading tours...
+            </p>
+          ) : hasError ? (
+            <p className={styles.notour}>
+              Could not load tours. Please try again.
+            </p>
           ) : (
             <p className={styles.notour}>
               No tours found matching your selected criteria. Please adjust your
